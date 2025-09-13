@@ -1,0 +1,295 @@
+{
+  "testStates": {
+    "emptyState": {
+      "role": "",
+      "round": "",
+      "suggestions": [],
+      "pending": [],
+      "asked": [],
+      "activeQuestionId": ""
+    },
+    "setupCompleteState": {
+      "role": "developer",
+      "round": "coding",
+      "suggestions": [
+        {
+          "id": "test-uuid-1",
+          "text": "Given a stream of numbers, design a data structure to get median in O(log n).",
+          "source": "bank",
+          "category": "data_structures"
+        },
+        {
+          "id": "test-uuid-2", 
+          "text": "Implement LRU cache and explain complexity trade-offs.",
+          "source": "bank",
+          "category": "data_structures"
+        },
+        {
+          "id": "test-uuid-3",
+          "text": "How do you approach writing tests for tricky edge cases?",
+          "source": "bank",
+          "category": "correctness"
+        }
+      ],
+      "pending": ["test-uuid-1", "test-uuid-2", "test-uuid-3"],
+      "asked": [],
+      "activeQuestionId": ""
+    },
+    "activeInterviewState": {
+      "role": "developer",
+      "round": "coding", 
+      "suggestions": [
+        {
+          "id": "test-uuid-1",
+          "text": "Given a stream of numbers, design a data structure to get median in O(log n).",
+          "source": "bank",
+          "category": "data_structures"
+        },
+        {
+          "id": "test-uuid-2",
+          "text": "Implement LRU cache and explain complexity trade-offs.", 
+          "source": "bank",
+          "category": "data_structures"
+        },
+        {
+          "id": "test-uuid-3",
+          "text": "How do you approach writing tests for tricky edge cases?",
+          "source": "bank",
+          "category": "correctness"
+        },
+        {
+          "id": "test-uuid-4",
+          "text": "Explain your debugging process for production issues.",
+          "source": "custom",
+          "category": "custom"
+        }
+      ],
+      "pending": ["test-uuid-2", "test-uuid-3"],
+      "asked": [
+        {
+          "id": "test-uuid-1",
+          "text": "Given a stream of numbers, design a data structure to get median in O(log n).",
+          "rating": "mixed",
+          "notes": "Candidate understood the problem but struggled with heap implementation details. Good theoretical knowledge but needs practice with actual coding.",
+          "ts": 1640995200000
+        }
+      ],
+      "activeQuestionId": "test-uuid-1"
+    },
+    "completedInterviewState": {
+      "role": "pm",
+      "round": "behavioral",
+      "suggestions": [
+        {
+          "id": "test-uuid-5",
+          "text": "Describe a tough stakeholder situation and your approach.",
+          "source": "bank", 
+          "category": "stakeholders"
+        },
+        {
+          "id": "test-uuid-6",
+          "text": "Tell me about aligning engineering and design under a tight deadline.",
+          "source": "bank",
+          "category": "stakeholders"
+        },
+        {
+          "id": "test-uuid-7",
+          "text": "When did you make a contrarian decision? Outcomes and learning?",
+          "source": "bank",
+          "category": "decisions"
+        }
+      ],
+      "pending": [],
+      "asked": [
+        {
+          "id": "test-uuid-5",
+          "text": "Describe a tough stakeholder situation and your approach.",
+          "rating": "strong",
+          "notes": "Excellent example with clear STAR format. Showed strong communication skills and conflict resolution abilities.",
+          "ts": 1640995200000
+        },
+        {
+          "id": "test-uuid-6", 
+          "text": "Tell me about aligning engineering and design under a tight deadline.",
+          "rating": "strong",
+          "notes": "Great leadership example. Demonstrated ability to prioritize and make tough decisions under pressure.",
+          "ts": 1640995260000
+        },
+        {
+          "id": "test-uuid-7",
+          "text": "When did you make a contrarian decision? Outcomes and learning?",
+          "rating": "mixed",
+          "notes": "Good example but could have been more specific about the learning outcomes and how it influenced future decisions.",
+          "ts": 1640995320000
+        }
+      ],
+      "activeQuestionId": "test-uuid-7"
+    }
+  },
+  "testQuestions": {
+    "customQuestions": [
+      "Describe your approach to handling technical debt in a fast-moving startup environment.",
+      "How do you balance feature development with system reliability and performance?",
+      "Walk me through your process for conducting effective code reviews.",
+      "What's your experience with microservices architecture and when would you recommend it?",
+      "How do you stay current with new technologies while maintaining focus on delivery?",
+      "Describe a time when you had to make a difficult technical decision with incomplete information.",
+      "How do you approach mentoring junior developers on your team?",
+      "What's your strategy for debugging complex production issues under time pressure?"
+    ],
+    "longQuestion": "This is an intentionally long question designed to test the UI's ability to handle extensive text content. It should wrap properly in the interface and not cause any layout issues. The question continues with more detailed context about a complex scenario involving multiple stakeholders, technical constraints, tight deadlines, and competing priorities. How would you approach this multifaceted challenge while ensuring all parties remain aligned and the technical solution meets both current needs and future scalability requirements?",
+    "specialCharacterQuestions": [
+      "How do you handle émojis and unicode in your applications? 🚀 💻 🎯",
+      "What about HTML entities like &lt;script&gt; tags and &amp; symbols?",
+      "How do you process strings with \"quotes\" and 'apostrophes' safely?",
+      "What's your approach to handling newlines\nand\ttabs in user input?"
+    ]
+  },
+  "testNotes": {
+    "shortNotes": [
+      "Good answer",
+      "Needs improvement",
+      "Excellent technical depth",
+      "Clear communication"
+    ],
+    "mediumNotes": [
+      "Candidate showed strong understanding of the problem domain and provided a well-structured solution approach.",
+      "Good technical knowledge but struggled with implementation details. Would benefit from more hands-on practice.",
+      "Excellent problem-solving methodology. Broke down complex problem into manageable components effectively.",
+      "Strong communication skills and good questions about requirements. Minor gaps in system design experience."
+    ],
+    "longNotes": [
+      "This is a comprehensive evaluation of the candidate's performance on this particular question. The candidate demonstrated strong analytical thinking by first clarifying the requirements and constraints before diving into the solution. They showed good understanding of data structures and algorithms, specifically mentioning the use of heaps for the median calculation problem. However, there were some gaps in the implementation details, particularly around edge case handling and optimization considerations. The candidate's communication was clear and they asked thoughtful questions throughout the process. They would benefit from more practice with coding implementation and could improve their ability to estimate time and space complexity more accurately. Overall, this was a solid performance with room for growth in technical execution.",
+      "Detailed behavioral assessment: The candidate provided a well-structured response using the STAR method (Situation, Task, Action, Result). The situation they described was relevant and demonstrated appropriate complexity for their experience level. Their task identification showed good understanding of stakeholder management principles. The actions they took were logical and showed strong leadership and communication skills. The results were quantifiable and demonstrated clear business impact. Areas for improvement include being more specific about lessons learned and how this experience influenced their future approach to similar situations. The candidate showed good self-awareness and ability to reflect on their experiences. This response indicates strong potential for senior-level responsibilities."
+    ]
+  },
+  "testEvents": {
+    "setupSubmitEvent": {
+      "commonEventObject": {
+        "formInputs": {
+          "role": {
+            "stringInputs": {
+              "value": ["developer"]
+            }
+          },
+          "round": {
+            "stringInputs": {
+              "value": ["coding"]
+            }
+          }
+        }
+      }
+    },
+    "customQuestionEvent": {
+      "commonEventObject": {
+        "formInputs": {
+          "customQuestion": {
+            "stringInputs": {
+              "value": ["How do you handle technical debt in legacy systems?"]
+            }
+          }
+        }
+      }
+    },
+    "askQuestionEvent": {
+      "commonEventObject": {
+        "parameters": {
+          "qid": "test-uuid-1"
+        }
+      }
+    },
+    "rateQuestionEvent": {
+      "commonEventObject": {
+        "parameters": {
+          "qid": "test-uuid-1",
+          "rating": "strong"
+        }
+      }
+    },
+    "saveNotesEvent": {
+      "commonEventObject": {
+        "formInputs": {
+          "notes_qid": {
+            "stringInputs": {
+              "value": ["test-uuid-1"]
+            }
+          },
+          "notes": {
+            "stringInputs": {
+              "value": ["Candidate showed excellent problem-solving skills and clear communication."]
+            }
+          }
+        }
+      }
+    }
+  },
+  "performanceTestData": {
+    "largeQuestionSet": {
+      "role": "developer",
+      "round": "coding",
+      "suggestions": [],
+      "pending": [],
+      "asked": [],
+      "activeQuestionId": ""
+    },
+    "maxStateSize": {
+      "role": "developer", 
+      "round": "system-design",
+      "suggestions": [],
+      "pending": [],
+      "asked": [],
+      "activeQuestionId": ""
+    }
+  },
+  "errorTestCases": {
+    "invalidState": {
+      "role": 123,
+      "round": null,
+      "suggestions": "not-an-array",
+      "pending": {},
+      "asked": "invalid",
+      "activeQuestionId": []
+    },
+    "corruptedState": "{invalid-json",
+    "emptyState": "",
+    "nullState": null
+  },
+  "migrationTestData": {
+    "v0_9_state": {
+      "role": "developer",
+      "round": "coding",
+      "questions": [
+        {
+          "id": "old-uuid-1",
+          "text": "Old format question",
+          "type": "bank"
+        }
+      ],
+      "completed": ["old-uuid-1"]
+    },
+    "v1_0_state": {
+      "role": "developer",
+      "round": "coding", 
+      "suggestions": [
+        {
+          "id": "new-uuid-1",
+          "text": "New format question",
+          "source": "bank",
+          "category": "data_structures"
+        }
+      ],
+      "pending": [],
+      "asked": [
+        {
+          "id": "new-uuid-1",
+          "text": "New format question",
+          "rating": "strong",
+          "notes": "Great answer",
+          "ts": 1640995200000
+        }
+      ],
+      "activeQuestionId": "",
+      "version": "1.0.0"
+    }
+  }
+}

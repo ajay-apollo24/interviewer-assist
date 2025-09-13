@@ -1,0 +1,10 @@
+{
+  "scriptId": "YOUR_SCRIPT_ID_HERE",
+  "rootDir": "./src/meet-interview-addon/",
+  "projectId": "YOUR_GOOGLE_CLOUD_PROJECT_ID",
+  "fileExtension": "gs",
+  "filePushOrder": [
+    "appsscript.json",
+    "Code.gs"
+  ]
+}

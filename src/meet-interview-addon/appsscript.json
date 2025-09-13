@@ -1,0 +1,26 @@
+{
+  "timeZone": "America/Los_Angeles",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/userinfo.email"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Interview Helper",
+      "logoUrl": "https://developers.google.com/workspace/add-ons/images/logo.png",
+      "useLocaleFromApp": true,
+      "layoutProperties": {
+        "primaryColor": "#1a73e8",
+        "secondaryColor": "#185abc"
+      }
+    },
+    "meet": {
+      "homepageTrigger": {
+        "runFunction": "onHomepage",
+        "enabled": true
+      }
+    }
+  }
+}
+
