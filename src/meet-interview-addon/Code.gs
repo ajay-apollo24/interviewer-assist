@@ -100,8 +100,9 @@ function handleSetupSubmit(e) {
   state.round = round || state.round || '';
   // Refresh suggestions when both selected
   if (state.role && state.round) {
-    state.suggestions = generateSuggestionsFromBank_(state.role, state.round);
-    state.pending = state.suggestions.map(q => q.id);
+    const newSuggestions = generateSuggestionsFromBank_(state.role, state.round);
+    state.suggestions = Array.isArray(newSuggestions) ? newSuggestions : [];
+    state.pending = state.suggestions.map(function(q) { return q.id; });
   }
   saveState_(state);
   return buildHomeCard_(state);
@@ -112,7 +113,10 @@ function handleAddCustomQuestion(e) {
   const text = getStringInput_(form, 'customQuestion');
   const state = getState_();
   if (text) {
-    const q = { id: Utilities.getUuid(), text, source: 'custom', category: 'custom' };
+    const q = { id: Utilities.getUuid(), text: text, source: 'custom', category: 'custom' };
+    // Ensure arrays are initialized
+    if (!Array.isArray(state.suggestions)) state.suggestions = [];
+    if (!Array.isArray(state.pending)) state.pending = [];
     state.suggestions.push(q);
     state.pending.push(q.id);
     saveState_(state);
@@ -126,9 +130,9 @@ function handleAskQuestion(e) {
   const state = getState_();
   state.activeQuestionId = qid;
   // Move from pending to asked (placeholder entry)
-  const q = state.suggestions.find(s => s.id === qid);
+  const q = state.suggestions.find(function(s) { return s.id === qid; });
   if (q) {
-    state.pending = state.pending.filter(id => id !== qid);
+    state.pending = state.pending.filter(function(id) { return id !== qid; });
     state.asked.push({ id: q.id, text: q.text, rating: '', notes: '', ts: Date.now() });
   }
   saveState_(state);
@@ -140,7 +144,7 @@ function handleRateQuestion(e) {
   const qid = params.qid;
   const rating = params.rating;
   const state = getState_();
-  const asked = state.asked.find(a => a.id === qid);
+  const asked = state.asked.find(function(a) { return a.id === qid; });
   if (asked) asked.rating = rating;
   saveState_(state);
   return buildHomeCard_(state);
@@ -151,7 +155,7 @@ function handleSaveNotes(e) {
   const qid = getStringInput_(form, 'notes_qid');
   const notes = getStringInput_(form, 'notes');
   const state = getState_();
-  const asked = state.asked.find(a => a.id === qid);
+  const asked = state.asked.find(function(a) { return a.id === qid; });
   if (asked) asked.notes = notes || '';
   saveState_(state);
   return buildHomeCard_(state);
@@ -162,7 +166,7 @@ function handleSuggestNext(e) {
   const next = suggestNext_(state);
   if (next) {
     state.activeQuestionId = next.id;
-    state.pending = state.pending.filter(id => id !== next.id);
+    state.pending = state.pending.filter(function(id) { return id !== next.id; });
     state.asked.push({ id: next.id, text: next.text, rating: '', notes: '', ts: Date.now() });
     saveState_(state);
   }
@@ -186,14 +190,14 @@ function buildHomeCard_(state) {
     .setFieldName('role')
     .setTitle('Role')
     .setOnChangeAction(cs.newAction().setFunctionName('handleSetupSubmit'));
-  ROLES.forEach(r => roleSel.addItem(r.label, r.value, r.value === state.role));
+  ROLES.forEach(function(r) { roleSel.addItem(r.label, r.value, r.value === state.role); });
   const roundSel = cs
     .newSelectionInput()
     .setType(cs.SelectionInputType.DROPDOWN)
     .setFieldName('round')
     .setTitle('Round')
     .setOnChangeAction(cs.newAction().setFunctionName('handleSetupSubmit'));
-  ROUNDS.forEach(r => roundSel.addItem(r.label, r.value, r.value === state.round));
+  ROUNDS.forEach(function(r) { roundSel.addItem(r.label, r.value, r.value === state.round); });
 
   setup.addWidget(roleSel).addWidget(roundSel);
   card.addSection(setup);
@@ -201,7 +205,7 @@ function buildHomeCard_(state) {
   // Section: Suggestions
   const suggestions = cs.newCardSection().setHeader('Suggestions');
   if (state.role && state.round && state.suggestions.length) {
-    state.suggestions.forEach(q => {
+    state.suggestions.forEach(function(q) {
       const decorated = cs
         .newDecoratedText()
         .setText(q.text)
@@ -243,7 +247,9 @@ function buildHomeCard_(state) {
 
     // Rating buttons
     const ratingRow = cs.newButtonSet();
-    [['Strong', 'strong'], ['Mixed', 'mixed'], ['Weak', 'weak']].forEach(([label, key]) => {
+    [['Strong', 'strong'], ['Mixed', 'mixed'], ['Weak', 'weak']].forEach(function(item) {
+      const label = item[0];
+      const key = item[1];
       const rateAction = cs
         .newAction()
         .setFunctionName('handleRateQuestion')
@@ -286,9 +292,9 @@ function generateSuggestionsFromBank_(role, round) {
   const list = [];
   const roleObj = QUESTION_BANK[role] || {};
   const roundObj = roleObj[round] || {};
-  Object.keys(roundObj).forEach(category => {
-    (roundObj[category] || []).forEach(text => {
-      list.push({ id: Utilities.getUuid(), text, source: 'bank', category });
+  Object.keys(roundObj).forEach(function(category) {
+    (roundObj[category] || []).forEach(function(text) {
+      list.push({ id: Utilities.getUuid(), text: text, source: 'bank', category: category });
     });
   });
   // Basic sort: fundamentals -> requirements -> scaling -> others
@@ -301,20 +307,20 @@ function suggestNext_(state) {
   if (state.asked.length) {
     const last = state.asked[state.asked.length - 1];
     if (last.rating && last.rating !== 'strong') {
-      const lastSug = state.suggestions.find(s => s.id === last.id) || { category: guessCategory_(state, last.id) };
-      const followUp = state.suggestions.find(
-        s => state.pending.includes(s.id) && s.category === lastSug.category
-      );
+      const lastSug = state.suggestions.find(function(s) { return s.id === last.id; }) || { category: guessCategory_(state, last.id) };
+      const followUp = state.suggestions.find(function(s) {
+        return state.pending.includes(s.id) && s.category === lastSug.category;
+      });
       if (followUp) return followUp;
     }
   }
   // Otherwise next pending
   const nextId = state.pending[0];
-  return state.suggestions.find(s => s.id === nextId) || null;
+  return state.suggestions.find(function(s) { return s.id === nextId; }) || null;
 }
 
 function guessCategory_(state, qid) {
-  const s = state.suggestions.find(x => x.id === qid);
+  const s = state.suggestions.find(function(x) { return x.id === qid; });
   return s ? s.category : 'general';
 }
 

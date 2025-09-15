@@ -1,0 +1,25 @@
+{
+  "name": "interview-helper",
+  "version": "1.0.0",
+  "description": "Google Meet Interview Helper Add-on",
+  "scripts": {
+    "setup": "npm install -g @google/clasp && clasp login",
+    "deploy": "cd src/meet-interview-addon && clasp push",
+    "create": "cd src/meet-interview-addon && clasp create --type standalone --title 'Interview Helper'",
+    "open": "cd src/meet-interview-addon && clasp open"
+  },
+  "keywords": ["google-apps-script", "google-meet", "interview", "add-on"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@google/clasp": "^2.4.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/interview-helper.git"
+  }
+}
+
